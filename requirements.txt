@@ -1,0 +1,11 @@
+# 图片文字替换系统依赖
+
+# 图像处理
+Pillow>=9.0.0
+
+# Excel读取
+pandas>=1.4.0
+openpyxl>=3.0.0    # 用于读取xlsx格式
+
+# YAML配置解析
+PyYAML>=6.0

@@ -1,0 +1,29 @@
+# 全局配置文件
+
+paths:
+  # 模板图片路径
+  template_image: "input/template.png"
+  # Excel数据文件路径
+  excel_file: "input/data.xlsx"
+  # 输出目录
+  output_dir: "output"
+  # 字体目录（可选，优先从此目录查找字体）
+  font_dir: "fonts"
+
+font:
+  # 默认字体路径
+  default: "/Users/smartrui/Library/Fonts/AlibabaPuHuiTi-2-45-Light.otf"
+  # 粗体字体路径（可选，如果不设置则使用stroke模拟）
+  bold: ""
+
+output:
+  # 输出文件名模式，支持 {字段名} 占位符
+  filename_pattern: "img_{id}.png"
+  # 用于生成文件名的字段（对应Excel列名）
+  id_field: "id"
+
+excel:
+  # 读取的sheet名称，留空则读取第一个sheet
+  sheet_name: ""
+  # 起始行（从0开始，通常0是表头，1是数据开始）
+  start_row: 0

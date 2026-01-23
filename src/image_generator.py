@@ -1,0 +1,247 @@
+# src/image_generator.py
+"""
+图片生成模块 - 负责在模板图片上渲染文字
+"""
+
+import os
+from PIL import Image, ImageDraw, ImageFont
+from typing import Dict, Any, Optional, List
+from .config_loader import FieldConfig, Settings
+
+
+class FontManager:
+    """字体管理器 - 缓存已加载的字体"""
+
+    def __init__(self, default_font_path: str, font_dir: str = None):
+        """
+        初始化字体管理器
+
+        Args:
+            default_font_path: 默认字体路径
+            font_dir: 字体目录（可选）
+        """
+        self.default_font_path = default_font_path
+        self.font_dir = font_dir
+        self._font_cache: Dict[str, ImageFont.FreeTypeFont] = {}
+
+    def get_font(self, size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
+        """
+        获取指定大小的字体
+
+        Args:
+            size: 字号
+            bold: 是否粗体（目前通过stroke模拟）
+
+        Returns:
+            PIL字体对象
+        """
+        cache_key = f"{self.default_font_path}_{size}"
+
+        if cache_key not in self._font_cache:
+            try:
+                font = ImageFont.truetype(self.default_font_path, size)
+                self._font_cache[cache_key] = font
+            except Exception as e:
+                raise RuntimeError(f"字体加载失败: {self.default_font_path}, 错误: {e}")
+
+        return self._font_cache[cache_key]
+
+
+class TextRenderer:
+    """文字渲染器"""
+
+    def __init__(self, font_manager: FontManager):
+        """
+        初始化文字渲染器
+
+        Args:
+            font_manager: 字体管理器
+        """
+        self.font_manager = font_manager
+
+    def wrap_text(self, text: str, font: ImageFont.FreeTypeFont, max_width: int) -> List[str]:
+        """
+        文字自动换行
+
+        Args:
+            text: 原始文字
+            font: 字体
+            max_width: 最大宽度
+
+        Returns:
+            换行后的文字列表
+        """
+        if max_width <= 0:
+            return text.split('\n')
+
+        lines = []
+        for paragraph in text.split('\n'):
+            if not paragraph:
+                lines.append('')
+                continue
+
+            current_line = ''
+            for char in paragraph:
+                test_line = current_line + char
+                bbox = font.getbbox(test_line)
+                if bbox[2] - bbox[0] <= max_width:
+                    current_line = test_line
+                else:
+                    if current_line:
+                        lines.append(current_line)
+                    current_line = char
+
+            if current_line:
+                lines.append(current_line)
+
+        return lines
+
+    def render(
+        self,
+        draw: ImageDraw.ImageDraw,
+        text: str,
+        field_config: FieldConfig
+    ) -> None:
+        """
+        在图片上渲染文字
+
+        Args:
+            draw: PIL绘图对象
+            text: 要渲染的文字
+            field_config: 字段配置
+        """
+        if not text:
+            return
+
+        font = self.font_manager.get_font(field_config.font_size, field_config.bold)
+
+        # 处理换行
+        if field_config.multiline or field_config.max_width > 0:
+            lines = self.wrap_text(text, font, field_config.max_width)
+        else:
+            lines = [text]
+
+        # 计算粗体效果
+        stroke_width = 1 if field_config.bold else 0
+
+        # 绘制文字
+        x, y = field_config.x, field_config.y
+
+        # 根据anchor调整y坐标（如果是多行的话）
+        if field_config.anchor.startswith('l') and field_config.anchor.endswith('m'):
+            # 左中对齐时，需要调整起始y坐标
+            total_height = len(lines) * (field_config.font_size + field_config.line_spacing) - field_config.line_spacing
+            y = y - total_height // 2
+
+        for i, line in enumerate(lines):
+            line_y = y + i * (field_config.font_size + field_config.line_spacing)
+
+            # 根据anchor选择合适的绘制方式
+            if len(lines) == 1:
+                # 单行使用anchor
+                draw.text(
+                    (x, field_config.y),
+                    line,
+                    font=font,
+                    fill=field_config.color,
+                    stroke_width=stroke_width,
+                    anchor=field_config.anchor
+                )
+            else:
+                # 多行逐行绘制
+                draw.text(
+                    (x, line_y),
+                    line,
+                    font=font,
+                    fill=field_config.color,
+                    stroke_width=stroke_width
+                )
+
+
+class ImageGenerator:
+    """图片生成器"""
+
+    def __init__(self, settings: Settings, fields: Dict[str, FieldConfig]):
+        """
+        初始化图片生成器
+
+        Args:
+            settings: 全局设置
+            fields: 字段配置字典
+        """
+        self.settings = settings
+        self.fields = fields
+
+        # 验证模板图片存在
+        if not os.path.exists(settings.template_image):
+            raise FileNotFoundError(f"模板图片不存在: {settings.template_image}")
+
+        # 确保输出目录存在
+        os.makedirs(settings.output_dir, exist_ok=True)
+
+        # 初始化字体管理器和渲染器
+        self.font_manager = FontManager(settings.default_font, settings.font_dir)
+        self.renderer = TextRenderer(self.font_manager)
+
+    def generate(self, data: Dict[str, Any]) -> str:
+        """
+        根据数据生成一张图片
+
+        Args:
+            data: 包含各字段值的字典
+
+        Returns:
+            生成的图片路径
+        """
+        # 打开模板图片
+        image = Image.open(self.settings.template_image)
+        draw = ImageDraw.Draw(image)
+
+        # 遍历所有字段配置并渲染
+        for field_name, field_config in self.fields.items():
+            # 从数据中获取对应列的值
+            text_content = data.get(field_config.excel_column, '')
+            if text_content:
+                self.renderer.render(draw, str(text_content), field_config)
+
+        # 生成输出文件名
+        id_value = data.get(self.settings.id_field, 'unknown')
+        filename = self.settings.filename_pattern.format(id=id_value, **data)
+        output_path = os.path.join(self.settings.output_dir, filename)
+
+        # 保存图片
+        image.save(output_path)
+
+        return output_path
+
+    def generate_batch(
+        self,
+        data_list: List[Dict[str, Any]],
+        progress_callback: callable = None
+    ) -> List[str]:
+        """
+        批量生成图片
+
+        Args:
+            data_list: 数据字典列表
+            progress_callback: 进度回调函数 callback(current, total, path)
+
+        Returns:
+            生成的图片路径列表
+        """
+        output_paths = []
+        total = len(data_list)
+
+        for i, data in enumerate(data_list, 1):
+            try:
+                path = self.generate(data)
+                output_paths.append(path)
+
+                if progress_callback:
+                    progress_callback(i, total, path)
+
+            except Exception as e:
+                print(f"生成失败 [{i}/{total}]: {e}")
+                # 继续处理下一条
+
+        return output_paths
