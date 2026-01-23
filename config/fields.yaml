@@ -12,9 +12,10 @@ fields:
   # ========== 左侧样本信息 ==========
   序号:
     excel_column: "序号"          # 对应Excel列名
-    x: 72                         # X坐标
-    y: 208                        # Y坐标
-    font_size: 25                 # 字号
+    x: 312                         # X坐标
+    y: 822                        # Y坐标
+    font_size: 85                 # 字号
+    font_name: "Arial"            # 字体名称
     color: "#000000"              # 颜色
     bold: false                   # 是否加粗
     multiline: false              # 是否支持多行
@@ -24,9 +25,10 @@ fields:
 
   性别:
     excel_column: "性别"
-    x: 75
-    y: 304
-    font_size: 25
+    x: 312
+    y: 1234
+    font_size: 85
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: false
@@ -36,9 +38,10 @@ fields:
 
   年龄:
     excel_column: "年龄"
-    x: 74
-    y: 403
-    font_size: 35
+    x: 307
+    y: 1628
+    font_size: 86
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: false
@@ -51,6 +54,7 @@ fields:
     x: 74
     y: 500
     font_size: 35
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: false
@@ -63,6 +67,7 @@ fields:
     x: 121
     y: 778
     font_size: 35
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: false
@@ -75,6 +80,7 @@ fields:
     x: 77
     y: 692
     font_size: 35
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: true               # 地址可能较长，支持换行
@@ -87,6 +93,7 @@ fields:
     x: 77
     y: 780
     font_size: 35
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: true
@@ -100,6 +107,7 @@ fields:
     x: 520
     y: 130
     font_size: 35
+    font_name: "Arial"
     color: "#5B7BD5"              # 蓝色
     bold: true
     multiline: false
@@ -112,6 +120,7 @@ fields:
     x: 520
     y: 180
     font_size: 30
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: false
@@ -124,6 +133,7 @@ fields:
     x: 520
     y: 230
     font_size: 30
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: true
@@ -136,6 +146,7 @@ fields:
     x: 520
     y: 280
     font_size: 30
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: true
@@ -148,6 +159,7 @@ fields:
     x: 520
     y: 330
     font_size: 30
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: true
@@ -160,6 +172,7 @@ fields:
     x: 520
     y: 380
     font_size: 30
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: false
@@ -173,6 +186,7 @@ fields:
     x: 520
     y: 480
     font_size: 30
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: false
@@ -185,6 +199,7 @@ fields:
     x: 520
     y: 530
     font_size: 30
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: false
@@ -197,6 +212,7 @@ fields:
     x: 520
     y: 580
     font_size: 30
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: true
@@ -210,6 +226,7 @@ fields:
     x: 520
     y: 700
     font_size: 30
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: false
@@ -222,6 +239,7 @@ fields:
     x: 520
     y: 750
     font_size: 30
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: false
@@ -234,6 +252,7 @@ fields:
     x: 520
     y: 800
     font_size: 30
+    font_name: "Arial"
     color: "#000000"
     bold: false
     multiline: false
