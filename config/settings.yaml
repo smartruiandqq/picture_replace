@@ -2,9 +2,9 @@
 
 paths:
   # 模板图片路径
-  template_image: "input/template.png"
+  template_image: "input/高端品质康养型.png"
   # Excel数据文件路径
-  excel_file: "input/data.xlsx"
+  excel_file: "input/淘宝店家协商版.xlsx"
   # 输出目录
   output_dir: "output"
   # 字体目录（可选，优先从此目录查找字体）
@@ -12,7 +12,7 @@ paths:
 
 font:
   # 默认字体路径
-  default: "/Users/smartrui/Library/Fonts/AlibabaPuHuiTi-2-45-Light.otf"
+  default: "./fonts/AlibabaPuHuiTi-2-55-Regular.otf"
   # 粗体字体路径（可选，如果不设置则使用stroke模拟）
   bold: ""
 
