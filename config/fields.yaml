@@ -14,8 +14,8 @@ fields:
     excel_column: "序号"          # 对应Excel列名
     x: 312                         # X坐标
     y: 822                        # Y坐标
-    font_size: 85                 # 字号
-    font_name: "Arial"            # 字体名称
+    font_size: 100                 # 字号
+    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"            # 字体名称
     color: "#000000"              # 颜色
     bold: false                   # 是否加粗
     multiline: false              # 是否支持多行
@@ -27,7 +27,7 @@ fields:
     excel_column: "性别"
     x: 312
     y: 1234
-    font_size: 85
+    font_size: 100
     font_name: "Arial"
     color: "#000000"
     bold: false
