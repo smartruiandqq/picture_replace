@@ -127,6 +127,12 @@ fields:
     line_spacing: 10
     anchor: "lm"
     max_width: 0
+    # 标签样式：安全/智能/舒适/健康加粗
+    # 分隔符支持全角半角混合，如 "：" 和 ":"，以及前后空格
+    label_style: true
+    label_separator: "："
+    label_bold: false
+    label_font_name: "AlibabaPuHuiTi-2-85-Bold.otf"
 
   阻碍点:
     excel_column: "阻碍点"
@@ -139,7 +145,13 @@ fields:
     multiline: true
     line_spacing: 10
     anchor: "lm"
-    max_width: 300
+    max_width: 500
+    # 标签样式：安全/智能/舒适/健康加粗
+    # 分隔符支持全角半角混合，如 "：" 和 ":"，以及前后空格
+    label_style: true
+    label_separator: "："
+    label_bold: false
+    label_font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
 
   核心需求:
     excel_column: "核心需求"
@@ -153,6 +165,11 @@ fields:
     line_spacing: 10
     anchor: "lm"
     max_width: 300
+    # 标签样式：安全/智能/舒适/健康加粗
+    label_style: true
+    label_separator: "："
+    label_bold: false
+    label_font_name: "AlibabaPuHuiTi-2-85-Bold.otf"
 
   触发成交因素:
     excel_column: "触发成交因素"
@@ -219,6 +236,12 @@ fields:
     line_spacing: 10
     anchor: "lm"
     max_width: 300
+    # 标签样式：安全/智能/舒适/健康加粗
+    # 分隔符支持全角半角混合，如 "：" 和 ":"，以及前后空格
+    label_style: true
+    label_separator: "："
+    label_bold: false
+    label_font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
 
   # ========== 推广策略 ==========
   信息渠道:

@@ -4,8 +4,9 @@
 """
 
 import os
+import re
 from PIL import Image, ImageDraw, ImageFont
-from typing import Dict, Any, Optional, List
+from typing import Dict, Any, Optional, List, Tuple
 from .config_loader import FieldConfig, Settings
 
 
@@ -60,14 +61,16 @@ class FontManager:
 class TextRenderer:
     """文字渲染器"""
 
-    def __init__(self, font_manager: FontManager):
+    def __init__(self, font_manager: FontManager, settings: Settings = None):
         """
         初始化文字渲染器
 
         Args:
             font_manager: 字体管理器
+            settings: 全局设置（用于获取粗体字体）
         """
         self.font_manager = font_manager
+        self.settings = settings
 
     def wrap_text(self, text: str, font: ImageFont.FreeTypeFont, max_width: int) -> List[str]:
         """
@@ -106,6 +109,131 @@ class TextRenderer:
 
         return lines
 
+    def parse_label_content(self, text: str, separator: str) -> List[Tuple[str, str]]:
+        """
+        解析标签:内容格式的文本
+
+        Args:
+            text: 原始文本，如 "安全：xxx┋智能：xxx"
+            separator: 标签与内容的分隔符
+
+        Returns:
+            [(标签, 内容), ...] 列表
+        """
+        items = text.split('┋')
+        result = []
+        
+        # 构建分隔符模式，支持全角半角以及前后空格
+        separators = [
+            separator,  # 原始分隔符
+            '：' if separator == ':' else ':',  # 全角半角互换
+            '：' if separator != '：' else ':'  # 确保两种都支持
+        ]
+        
+        for item in items:
+            item = item.strip()
+            if not item:
+                continue
+                
+            # 尝试找到分隔符
+            found_separator = None
+            split_pos = -1
+            
+            for sep in separators:
+                # 使用正则表达式匹配分隔符，允许前后有空格
+                pattern = r'\s*' + re.escape(sep) + r'\s*'
+                match = re.search(pattern, item)
+                if match:
+                    found_separator = sep
+                    split_pos = match.start()
+                    break
+            
+            if found_separator and split_pos >= 0:
+                # 找到分隔符，分割标签和内容
+                label = item[:split_pos].strip()
+                # 找到分隔符结束位置
+                match = re.search(r'\s*' + re.escape(found_separator) + r'\s*', item)
+                content_start = match.end()
+                content = item[content_start:].strip() if content_start < len(item) else ''
+                result.append((label, content))
+            else:
+                # 没有分隔符，整个作为内容
+                result.append(('', item))
+        return result
+
+    def render_label_style(
+        self,
+        draw: ImageDraw.ImageDraw,
+        text: str,
+        field_config: FieldConfig
+    ) -> None:
+        """
+        渲染标签样式文字（标签加粗，内容不加粗）
+
+        Args:
+            draw: PIL绘图对象
+            text: 要渲染的文字
+            field_config: 字段配置
+        """
+        if not text:
+            return
+
+        # 解析标签和内容
+        items = self.parse_label_content(text, field_config.label_separator)
+        if not items:
+            return
+
+        # 获取字体
+        normal_font = self.font_manager.get_font(
+            field_config.font_size,
+            False,
+            field_config.font_name
+        )
+
+        # 标签字体（粗体）
+        label_font_name = field_config.label_font_name
+        if not label_font_name and self.settings:
+            label_font_name = self.settings.bold_font
+        if not label_font_name:
+            label_font_name = field_config.font_name
+
+        label_font = self.font_manager.get_font(
+            field_config.font_size,
+            field_config.label_bold,
+            label_font_name
+        )
+
+        x, y = field_config.x, field_config.y
+        label_stroke = 1 if field_config.label_bold else 0
+
+        for i, (label, content) in enumerate(items):
+            line_y = y + i * (field_config.font_size + field_config.line_spacing)
+
+            current_x = x
+            # 绘制标签（加粗）
+            if label:
+                label_text = label + field_config.label_separator
+                draw.text(
+                    (current_x, line_y),
+                    label_text,
+                    font=label_font,
+                    fill=field_config.color,
+                    stroke_width=label_stroke
+                )
+                # 计算标签宽度
+                bbox = label_font.getbbox(label_text)
+                current_x += bbox[2] - bbox[0]
+
+            # 绘制内容（不加粗）
+            if content:
+                draw.text(
+                    (current_x, line_y),
+                    content,
+                    font=normal_font,
+                    fill=field_config.color,
+                    stroke_width=0
+                )
+
     def render(
         self,
         draw: ImageDraw.ImageDraw,
@@ -121,6 +249,11 @@ class TextRenderer:
             field_config: 字段配置
         """
         if not text:
+            return
+
+        # 如果启用了标签样式，使用特殊渲染
+        if field_config.label_style:
+            self.render_label_style(draw, text, field_config)
             return
 
         font = self.font_manager.get_font(field_config.font_size, field_config.bold, field_config.font_name)
@@ -198,7 +331,7 @@ class ImageGenerator:
 
         # 初始化字体管理器和渲染器
         self.font_manager = FontManager(settings.default_font, settings.font_dir)
-        self.renderer = TextRenderer(self.font_manager)
+        self.renderer = TextRenderer(self.font_manager, settings)
 
     def generate(self, data: Dict[str, Any]) -> str:
         """

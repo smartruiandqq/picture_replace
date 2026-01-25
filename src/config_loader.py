@@ -23,6 +23,11 @@ class FieldConfig:
     line_spacing: int = 10
     anchor: str = "lm"
     max_width: int = 0
+    # 标签样式：用于"安全：xxx┋智能：xxx"这类格式，标签加粗，内容不加粗
+    label_style: bool = False  # 是否启用标签样式
+    label_separator: str = "："  # 标签与内容的分隔符，支持全角半角混合（"：" 和 ":"），以及前后空格
+    label_bold: bool = True  # 标签是否加粗
+    label_font_name: str = ""  # 标签使用的字体（为空则使用bold字体）
 
 
 @dataclass
@@ -130,7 +135,11 @@ class ConfigLoader:
                 multiline=field_info.get('multiline', False),
                 line_spacing=field_info.get('line_spacing', 10),
                 anchor=field_info.get('anchor', 'lm'),
-                max_width=field_info.get('max_width', 0)
+                max_width=field_info.get('max_width', 0),
+                label_style=field_info.get('label_style', False),
+                label_separator=field_info.get('label_separator', '：'),
+                label_bold=field_info.get('label_bold', True),
+                label_font_name=field_info.get('label_font_name', '')
             )
 
         return self._fields

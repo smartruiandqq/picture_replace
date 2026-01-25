@@ -12,6 +12,11 @@ from openpyxl import load_workbook
 class ExcelReader:
     """Excel数据读取器"""
 
+    # 特定列的自定义分隔符配置
+    COLUMN_SEPARATORS = {
+        '决策环节': '：',  # 决策环节用冒号分隔
+    }
+
     def __init__(self, file_path: str, sheet_name: str = None, start_row: int = 0):
         """
         初始化Excel读取器
@@ -129,8 +134,9 @@ class ExcelReader:
                         if value != '':
                             values.append(str(value))
                         processed_cols.add(col_idx)
-                # 用┋连接多列数据
-                record[header_name] = '┋'.join(values) if values else ''
+                # 获取该列的分隔符，默认用┋
+                separator = self.COLUMN_SEPARATORS.get(header_name, '┋')
+                record[header_name] = separator.join(values) if values else ''
 
             # 处理普通列
             for col_idx, col in enumerate(columns):
