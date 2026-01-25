@@ -240,15 +240,15 @@ fields:
   房屋问题:
     excel_column: "房屋问题"
     x: 541
-    y: 638
+    y: 628
     font_size: 15
     font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#000000"
     bold: false
     multiline: true
-    line_spacing: 10
+    line_spacing: 5
     anchor: "lm"
-    max_width: 600
+    max_width: 550
     # 标签样式：安全/智能/舒适/健康加粗，冒号替换为空格
     # 分隔符支持全角半角混合，如 "：" 和 ":"，以及前后空格
     label_style: true
