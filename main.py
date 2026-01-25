@@ -102,53 +102,97 @@ def run(preview: bool = False, validate_only: bool = False):
         print(f"配置加载失败: {e}")
         sys.exit(1)
 
-    # 验证配置
-    if not validate_config(config):
+    # 获取所有工作簿名称
+    print("\n正在读取Excel工作簿...")
+    try:
+        sheet_names = ExcelReader.get_all_sheet_names(settings.excel_file)
+        print(f"  - 发现 {len(sheet_names)} 个工作簿: {sheet_names}")
+    except Exception as e:
+        print(f"读取工作簿失败: {e}")
         sys.exit(1)
 
     if validate_only:
+        # 验证每个工作簿对应的模板图片是否存在
+        input_dir = os.path.dirname(settings.excel_file)
+        all_valid = True
+        for sheet_name in sheet_names:
+            template_path = os.path.join(input_dir, f"{sheet_name}.png")
+            if os.path.exists(template_path):
+                print(f"  - [OK] {sheet_name} -> {template_path}")
+            else:
+                print(f"  - [缺失] {sheet_name} -> {template_path}")
+                all_valid = False
+        if not all_valid:
+            print("\n部分模板图片缺失!")
+            sys.exit(1)
+        print("\n配置验证通过!")
         return
 
-    # 读取Excel数据
-    print("\n正在读取Excel数据...")
-    try:
-        reader = ExcelReader(
-            settings.excel_file,
-            settings.sheet_name if settings.sheet_name else None,
-            settings.start_row
-        )
-        data_list = reader.to_dict_list()
-    except Exception as e:
-        print(f"Excel读取失败: {e}")
-        sys.exit(1)
-
-    print(f"  - 共读取 {len(data_list)} 条数据")
-    print(f"  - 列名: {reader.get_columns()}")
-
-    # 预览模式只处理前5条
-    if preview:
-        data_list = data_list[:5]
-        print(f"\n[预览模式] 仅处理前 {len(data_list)} 条数据")
-
-    # 生成图片
-    print("\n开始生成图片...")
+    # 统计
     start_time = datetime.now()
+    total_success = 0
+    total_fail = 0
 
-    try:
-        generator = ImageGenerator(settings, fields)
-        output_paths = generator.generate_batch(data_list, print_progress)
-    except Exception as e:
-        print(f"图片生成失败: {e}")
-        sys.exit(1)
+    # 遍历每个工作簿
+    input_dir = os.path.dirname(settings.excel_file)
+
+    for sheet_name in sheet_names:
+        print(f"\n{'='*50}")
+        print(f"处理工作簿: {sheet_name}")
+        print('='*50)
+
+        # 查找对应的模板图片
+        template_path = os.path.join(input_dir, f"{sheet_name}.png")
+        if not os.path.exists(template_path):
+            print(f"  [跳过] 模板图片不存在: {template_path}")
+            continue
+
+        # 设置输出目录为 output/工作簿名称
+        sheet_output_dir = os.path.join(settings.output_dir, sheet_name)
+
+        # 读取该工作簿的数据
+        try:
+            reader = ExcelReader(
+                settings.excel_file,
+                sheet_name,
+                settings.start_row
+            )
+            data_list = reader.to_dict_list()
+        except Exception as e:
+            print(f"  [错误] 读取数据失败: {e}")
+            continue
+
+        if not data_list:
+            print(f"  [跳过] 工作簿无数据")
+            continue
+
+        print(f"  - 共读取 {len(data_list)} 条数据")
+        print(f"  - 模板: {template_path}")
+        print(f"  - 输出目录: {sheet_output_dir}")
+
+        # 预览模式只处理前5条
+        if preview:
+            data_list = data_list[:5]
+            print(f"  [预览模式] 仅处理前 {len(data_list)} 条数据")
+
+        # 生成图片
+        try:
+            generator = ImageGenerator(settings, fields, template_path, sheet_output_dir)
+            output_paths = generator.generate_batch(data_list, print_progress)
+            total_success += len(output_paths)
+            total_fail += len(data_list) - len(output_paths)
+        except Exception as e:
+            print(f"  [错误] 图片生成失败: {e}")
+            total_fail += len(data_list)
 
     # 统计结果
     end_time = datetime.now()
     duration = (end_time - start_time).total_seconds()
 
     print("\n" + "=" * 50)
-    print("生成完成!")
-    print(f"  - 成功: {len(output_paths)} 张")
-    print(f"  - 失败: {len(data_list) - len(output_paths)} 张")
+    print("全部完成!")
+    print(f"  - 成功: {total_success} 张")
+    print(f"  - 失败: {total_fail} 张")
     print(f"  - 耗时: {duration:.2f} 秒")
     print(f"  - 输出目录: {settings.output_dir}")
     print("=" * 50)

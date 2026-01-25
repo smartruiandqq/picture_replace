@@ -106,6 +106,24 @@ class ExcelReader:
             raise ValueError(f"列不存在: {column}")
         return self._data[column].unique().tolist()
 
+    @staticmethod
+    def get_all_sheet_names(file_path: str) -> List[str]:
+        """
+        获取Excel文件中所有工作簿名称
+
+        Args:
+            file_path: Excel文件路径
+
+        Returns:
+            工作簿名称列表
+        """
+        ext = os.path.splitext(file_path)[1].lower()
+        if ext == '.csv':
+            return ['Sheet1']  # CSV只有一个sheet
+
+        xlsx = pd.ExcelFile(file_path)
+        return xlsx.sheet_names
+
 
 def read_excel(file_path: str, sheet_name: str = None, start_row: int = 0) -> List[Dict[str, Any]]:
     """

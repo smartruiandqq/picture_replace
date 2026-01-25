@@ -171,23 +171,30 @@ class TextRenderer:
 class ImageGenerator:
     """图片生成器"""
 
-    def __init__(self, settings: Settings, fields: Dict[str, FieldConfig]):
+    def __init__(self, settings: Settings, fields: Dict[str, FieldConfig],
+                 template_image: str = None, output_dir: str = None):
         """
         初始化图片生成器
 
         Args:
             settings: 全局设置
             fields: 字段配置字典
+            template_image: 模板图片路径（可选，覆盖settings中的配置）
+            output_dir: 输出目录（可选，覆盖settings中的配置）
         """
         self.settings = settings
         self.fields = fields
 
+        # 使用传入的模板图片或settings中的配置
+        self.template_image = template_image if template_image else settings.template_image
+        self.output_dir = output_dir if output_dir else settings.output_dir
+
         # 验证模板图片存在
-        if not os.path.exists(settings.template_image):
-            raise FileNotFoundError(f"模板图片不存在: {settings.template_image}")
+        if not os.path.exists(self.template_image):
+            raise FileNotFoundError(f"模板图片不存在: {self.template_image}")
 
         # 确保输出目录存在
-        os.makedirs(settings.output_dir, exist_ok=True)
+        os.makedirs(self.output_dir, exist_ok=True)
 
         # 初始化字体管理器和渲染器
         self.font_manager = FontManager(settings.default_font, settings.font_dir)
@@ -204,7 +211,7 @@ class ImageGenerator:
             生成的图片路径
         """
         # 打开模板图片
-        image = Image.open(self.settings.template_image)
+        image = Image.open(self.template_image)
         draw = ImageDraw.Draw(image)
 
         # 遍历所有字段配置并渲染
@@ -217,7 +224,7 @@ class ImageGenerator:
         # 生成输出文件名
         id_value = data.get(self.settings.id_field, 'unknown')
         filename = self.settings.filename_pattern.format(id=id_value, **data)
-        output_path = os.path.join(self.settings.output_dir, filename)
+        output_path = os.path.join(self.output_dir, filename)
 
         # 保存图片
         image.save(output_path)
