@@ -24,25 +24,35 @@ class FontManager:
         self.font_dir = font_dir
         self._font_cache: Dict[str, ImageFont.FreeTypeFont] = {}
 
-    def get_font(self, size: int, bold: bool = False) -> ImageFont.FreeTypeFont:
+    def get_font(self, size: int, bold: bool = False, font_name: str = None) -> ImageFont.FreeTypeFont:
         """
         获取指定大小的字体
 
         Args:
             size: 字号
             bold: 是否粗体（目前通过stroke模拟）
+            font_name: 字体文件名（可选，如果不指定则使用默认字体）
 
         Returns:
             PIL字体对象
         """
-        cache_key = f"{self.default_font_path}_{size}"
+        # 确定字体路径
+        if font_name and self.font_dir:
+            font_path = os.path.join(self.font_dir, font_name)
+            if not os.path.exists(font_path):
+                # 如果指定的字体不存在，使用默认字体
+                font_path = self.default_font_path
+        else:
+            font_path = self.default_font_path
+
+        cache_key = f"{font_path}_{size}"
 
         if cache_key not in self._font_cache:
             try:
-                font = ImageFont.truetype(self.default_font_path, size)
+                font = ImageFont.truetype(font_path, size)
                 self._font_cache[cache_key] = font
             except Exception as e:
-                raise RuntimeError(f"字体加载失败: {self.default_font_path}, 错误: {e}")
+                raise RuntimeError(f"字体加载失败: {font_path}, 错误: {e}")
 
         return self._font_cache[cache_key]
 
@@ -113,7 +123,7 @@ class TextRenderer:
         if not text:
             return
 
-        font = self.font_manager.get_font(field_config.font_size, field_config.bold)
+        font = self.font_manager.get_font(field_config.font_size, field_config.bold, field_config.font_name)
 
         # 处理换行
         if field_config.multiline or field_config.max_width > 0:

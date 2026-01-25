@@ -28,7 +28,7 @@ fields:
     x: 78
     y: 304
     font_size: 25
-    font_name: "Arial"
+    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
     color: "#000000"
     bold: false
     multiline: false
@@ -41,7 +41,7 @@ fields:
     x: 73
     y: 402
     font_size: 25
-    font_name: "Arial"
+    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
     color: "#000000"
     bold: false
     multiline: false
@@ -54,7 +54,7 @@ fields:
     x: 72
     y: 496
     font_size: 25
-    font_name: "Arial"
+    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
     color: "#000000"
     bold: false
     multiline: false
@@ -67,7 +67,7 @@ fields:
     x: 76
     y: 594
     font_size: 25
-    font_name: "Arial"
+    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
     color: "#000000"
     bold: false
     multiline: false
@@ -80,20 +80,20 @@ fields:
     x: 73
     y: 691
     font_size: 25
-    font_name: "Arial"
+    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
     color: "#000000"
     bold: false
     multiline: true               # 地址可能较长，支持换行
-    line_spacing: 10
+    line_spacing: 5
     anchor: "lm"
-    max_width: 200                # 超过200像素自动换行
+    max_width: 400                # 超过200像素自动换行
 
   联系电话:
     excel_column: "联系电话"
     x: 73
     y: 786
     font_size: 25
-    font_name: "Arial"
+    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
     color: "#000000"
     bold: false
     multiline: true
@@ -107,7 +107,7 @@ fields:
     x: 540
     y: 166
     font_size: 15
-    font_name: "Arial"
+    font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#5B7BD5"              # 蓝色
     bold: true
     multiline: false
@@ -120,7 +120,7 @@ fields:
     x: 540
     y: 188
     font_size: 15
-    font_name: "Arial"
+    font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#000000"
     bold: false
     multiline: false
@@ -133,7 +133,7 @@ fields:
     x: 540
     y: 223
     font_size: 15
-    font_name: "Arial"
+    font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#000000"
     bold: false
     multiline: true
@@ -146,7 +146,7 @@ fields:
     x: 540
     y: 270
     font_size: 15
-    font_name: "Arial"
+    font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#000000"
     bold: false
     multiline: true
@@ -159,7 +159,7 @@ fields:
     x: 540
     y: 359
     font_size: 15
-    font_name: "Arial"
+    font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#000000"
     bold: false
     multiline: true
@@ -172,7 +172,7 @@ fields:
     x: 539
     y: 388
     font_size: 15
-    font_name: "Arial"
+    font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#000000"
     bold: false
     multiline: false
@@ -186,8 +186,8 @@ fields:
     x: 540
     y: 547
     font_size: 23
-    font_name: "AlibabaPuHuiTi-2-75-SemiBold.ttf"
-    color: "#000000"
+    font_name: "AlibabaPuHuiTi-2-75-SemiBold.otf"
+    color: "#5A971E"
     bold: false
     multiline: false
     line_spacing: 10
@@ -199,7 +199,7 @@ fields:
     x: 541
     y: 596
     font_size: 15
-    font_name: "Arial"
+    font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#000000"
     bold: false
     multiline: false
@@ -212,7 +212,7 @@ fields:
     x: 541
     y: 638
     font_size: 15
-    font_name: "Arial"
+    font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#000000"
     bold: false
     multiline: true
@@ -225,8 +225,8 @@ fields:
     excel_column: "信息渠道"
     x: 540
     y: 846
-    font_size: 15
-    font_name: "Arial"
+    font_size: 16
+    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
     color: "#000000"
     bold: false
     multiline: false
@@ -238,8 +238,8 @@ fields:
     excel_column: "推广手段"
     x: 541
     y: 883
-    font_size: 15
-    font_name: "Arial"
+    font_size: 16
+    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
     color: "#000000"
     bold: false
     multiline: false
@@ -251,8 +251,8 @@ fields:
     excel_column: "产品套餐"
     x: 540
     y: 918
-    font_size: 15
-    font_name: "Arial"
+    font_size: 16
+    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
     color: "#000000"
     bold: false
     multiline: false

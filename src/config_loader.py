@@ -16,6 +16,7 @@ class FieldConfig:
     x: int
     y: int
     font_size: int = 30
+    font_name: str = ""  # 字体文件名，为空则使用默认字体
     color: str = "#000000"
     bold: bool = False
     multiline: bool = False
@@ -123,6 +124,7 @@ class ConfigLoader:
                 x=field_info.get('x', 0),
                 y=field_info.get('y', 0),
                 font_size=field_info.get('font_size', 30),
+                font_name=field_info.get('font_name', ''),
                 color=color,
                 bold=field_info.get('bold', False),
                 multiline=field_info.get('multiline', False),
