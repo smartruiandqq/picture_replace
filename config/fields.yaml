@@ -125,15 +125,15 @@ fields:
   决策环节:
     excel_column: "决策环节"
     x: 540
-    y: 168
+    y: 160
     font_size: 15
     font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#000000"
     bold: false
     multiline: false
-    line_spacing: 10
+    line_spacing: 5
     anchor: "lm"
-    max_width: 0
+    max_width: 500
     # 标签样式：安全/智能/舒适/健康加粗，冒号替换为空格
     # 分隔符支持全角半角混合，如 "：" 和 ":"，以及前后空格
     label_style: true
@@ -152,7 +152,7 @@ fields:
     color: "#000000"
     bold: false
     multiline: true
-    line_spacing: 10
+    line_spacing: 5
     anchor: "lm"
     max_width: 500
     # 标签样式：安全/智能/舒适/健康加粗，冒号替换为空格
@@ -248,7 +248,7 @@ fields:
     multiline: true
     line_spacing: 10
     anchor: "lm"
-    max_width: 300
+    max_width: 600
     # 标签样式：安全/智能/舒适/健康加粗，冒号替换为空格
     # 分隔符支持全角半角混合，如 "：" 和 ":"，以及前后空格
     label_style: true
