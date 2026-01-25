@@ -105,7 +105,7 @@ fields:
   决策阶段:
     excel_column: "决策阶段"
     x: 540
-    y: 166
+    y: 168
     font_size: 15
     font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#5B7BD5"              # 蓝色
@@ -118,7 +118,7 @@ fields:
   决策环节:
     excel_column: "决策环节"
     x: 540
-    y: 188
+    y: 168
     font_size: 15
     font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#000000"
