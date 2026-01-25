@@ -15,7 +15,7 @@ fields:
     x: 76                         # X坐标
     y: 207                        # Y坐标
     font_size: 25                 # 字号
-    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"            # 字体名称
+    font_name: "AlibabaPuHuiTi-2-55-Regular.ttf"            # 字体名称
     color: "#000000"              # 颜色
     bold: false                   # 是否加粗
     multiline: false              # 是否支持多行
@@ -25,10 +25,10 @@ fields:
 
   性别:
     excel_column: "性别"
-    x: 78
+    x: 76
     y: 304
     font_size: 25
-    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
+    font_name: "AlibabaPuHuiTi-2-55-Regular.ttf"
     color: "#000000"
     bold: false
     multiline: false
@@ -38,10 +38,10 @@ fields:
 
   年龄:
     excel_column: "年龄"
-    x: 73
+    x: 76
     y: 402
     font_size: 25
-    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
+    font_name: "AlibabaPuHuiTi-2-55-Regular.ttf"
     color: "#000000"
     bold: false
     multiline: false
@@ -54,7 +54,7 @@ fields:
     x: 72
     y: 496
     font_size: 25
-    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
+    font_name: "AlibabaPuHuiTi-2-55-Regular.ttf"
     color: "#000000"
     bold: false
     multiline: false
@@ -67,7 +67,7 @@ fields:
     x: 76
     y: 594
     font_size: 25
-    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
+    font_name: "AlibabaPuHuiTi-2-55-Regular.ttf"
     color: "#000000"
     bold: false
     multiline: false
@@ -80,7 +80,7 @@ fields:
     x: 73
     y: 691
     font_size: 25
-    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
+    font_name: "AlibabaPuHuiTi-2-55-Regular.ttf"
     color: "#000000"
     bold: false
     multiline: true               # 地址可能较长，支持换行
@@ -93,7 +93,7 @@ fields:
     x: 73
     y: 786
     font_size: 25
-    font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
+    font_name: "AlibabaPuHuiTi-2-55-Regular.ttf"
     color: "#000000"
     bold: false
     multiline: true
