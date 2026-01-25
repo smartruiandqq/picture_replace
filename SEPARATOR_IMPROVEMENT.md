@@ -12,11 +12,45 @@
    - 支持分隔符前后有空格，如：`"安全 ： 高级防护"` 或 `"安全 : 高级防护"`
    - 自动去除标签和内容前后的多余空格
 
+3. **分隔符显示替换** (新增)
+   - `label_separator_display`: 控制显示时使用的分隔符
+   - 可以把冒号替换为空格、去掉冒号或使用其他符号
+   - 为空时使用原始分隔符
+
+4. **分隔符后换行控制** (新增)
+   - `label_newline_after_separator`: 控制是否在分隔符后换行
+   - `true`: 标签和内容分行显示
+   - `false`: 标签和内容在同一行显示
+
 ## 使用示例
 
-### 配置文件
+### 配置文件示例
+
+#### 1. 安全、智能等标签（冒号替换为空格）
 ```yaml
-label_separator: "："  # 可以配置全角或半角
+核心需求:
+  label_style: true
+  label_separator: "："
+  label_separator_display: " "  # 显示时把冒号替换为空格
+  label_newline_after_separator: false  # 不换行，内容跟在后面
+```
+
+#### 2. 了解阶段等（去掉冒号并换行）
+```yaml
+决策阶段:
+  label_style: true
+  label_separator: "："
+  label_separator_display: ""   # 显示时去掉冒号
+  label_newline_after_separator: true  # 冒号后换行
+```
+
+#### 3. 传统样式（保持冒号）
+```yaml
+传统字段:
+  label_style: true
+  label_separator: "："
+  label_separator_display: ""   # 空字符串表示使用原分隔符
+  label_newline_after_separator: false
 ```
 
 ### 支持的文本格式
@@ -29,20 +63,43 @@ label_separator: "："  # 可以配置全角或半角
 安全 : 高级防护┋智能 : AI控制      # 半角带空格
 ```
 
-### 解析结果
-所有上述格式都会被解析为：
+### 显示效果对比
+
+#### 原始文本
 ```
-[("安全", "高级防护"), ("智能", "AI控制")]
+安全：实时监测老人状态并远程预警┋智能：优化室内环境声光热
+了解阶段：了解过适老化改造的具体项目，还没有明确计划进行改造
+```
+
+#### 不同配置的显示效果
+
+**1. 冒号替换为空格（不换行）**
+```
+安全 实时监测老人状态并远程预警
+智能 优化室内环境声光热
+```
+
+**2. 去掉冒号并换行**
+```
+了解阶段
+了解过适老化改造的具体项目，还没有明确计划进行改造
+```
+
+**3. 保持原有冒号**
+```
+安全：实时监测老人状态并远程预警
+智能：优化室内环境声光热
 ```
 
 ## 技术实现
 
 - 使用正则表达式匹配分隔符，支持前后空格
 - 自动检测全角半角分隔符
+- 新增分隔符替换和换行控制逻辑
 - 保持向后兼容性，不影响现有配置
 
 ## 影响的文件
 
-- `src/image_generator.py` - 核心解析逻辑
-- `config/fields.yaml` - 配置文件注释更新
-- `src/config_loader.py` - 配置类注释更新
+- `src/image_generator.py` - 核心解析和渲染逻辑
+- `src/config_loader.py` - 新增配置属性
+- `config/fields.yaml` - 配置文件更新，添加新属性

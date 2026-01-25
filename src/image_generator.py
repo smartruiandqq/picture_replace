@@ -206,33 +206,58 @@ class TextRenderer:
         x, y = field_config.x, field_config.y
         label_stroke = 1 if field_config.label_bold else 0
 
+        # 确定显示用的分隔符
+        display_separator = field_config.label_separator_display if field_config.label_separator_display else field_config.label_separator
+
         for i, (label, content) in enumerate(items):
             line_y = y + i * (field_config.font_size + field_config.line_spacing)
 
             current_x = x
+            current_y = line_y
+            
             # 绘制标签（加粗）
             if label:
-                label_text = label + field_config.label_separator
+                label_text = label + display_separator
                 draw.text(
-                    (current_x, line_y),
+                    (current_x, current_y),
                     label_text,
                     font=label_font,
                     fill=field_config.color,
                     stroke_width=label_stroke
                 )
-                # 计算标签宽度
-                bbox = label_font.getbbox(label_text)
-                current_x += bbox[2] - bbox[0]
+                
+                # 如果需要在分隔符后换行
+                if field_config.label_newline_after_separator:
+                    # 换行显示内容
+                    current_y += field_config.font_size + field_config.line_spacing
+                    current_x = x  # 重置x坐标到起始位置
+                else:
+                    # 计算标签宽度，内容跟在后面
+                    bbox = label_font.getbbox(label_text)
+                    current_x += bbox[2] - bbox[0]
 
             # 绘制内容（不加粗）
             if content:
-                draw.text(
-                    (current_x, line_y),
-                    content,
-                    font=normal_font,
-                    fill=field_config.color,
-                    stroke_width=0
-                )
+                # 如果内容需要换行处理
+                if field_config.multiline or field_config.max_width > 0:
+                    content_lines = self.wrap_text(content, normal_font, field_config.max_width)
+                    for j, content_line in enumerate(content_lines):
+                        content_line_y = current_y + j * (field_config.font_size + field_config.line_spacing)
+                        draw.text(
+                            (current_x, content_line_y),
+                            content_line,
+                            font=normal_font,
+                            fill=field_config.color,
+                            stroke_width=0
+                        )
+                else:
+                    draw.text(
+                        (current_x, current_y),
+                        content,
+                        font=normal_font,
+                        fill=field_config.color,
+                        stroke_width=0
+                    )
 
     def render(
         self,

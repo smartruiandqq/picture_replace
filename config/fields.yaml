@@ -114,6 +114,13 @@ fields:
     line_spacing: 10
     anchor: "lm"
     max_width: 0
+    # 标签样式：了解阶段后需要换行显示
+    label_style: true
+    label_separator: "："
+    label_separator_display: ""   # 显示时去掉冒号
+    label_newline_after_separator: false  # 冒号后换行
+    label_bold: true
+    label_font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
 
   决策环节:
     excel_column: "决策环节"
@@ -127,10 +134,12 @@ fields:
     line_spacing: 10
     anchor: "lm"
     max_width: 0
-    # 标签样式：安全/智能/舒适/健康加粗
+    # 标签样式：安全/智能/舒适/健康加粗，冒号替换为空格
     # 分隔符支持全角半角混合，如 "：" 和 ":"，以及前后空格
     label_style: true
     label_separator: "："
+    label_separator_display: " "  # 显示时把冒号替换为空格
+    label_newline_after_separator: true  # 不换行，内容跟在后面
     label_bold: false
     label_font_name: "AlibabaPuHuiTi-2-85-Bold.otf"
 
@@ -146,10 +155,12 @@ fields:
     line_spacing: 10
     anchor: "lm"
     max_width: 500
-    # 标签样式：安全/智能/舒适/健康加粗
+    # 标签样式：安全/智能/舒适/健康加粗，冒号替换为空格
     # 分隔符支持全角半角混合，如 "：" 和 ":"，以及前后空格
     label_style: true
     label_separator: "："
+    label_separator_display: " "  # 显示时把冒号替换为空格
+    label_newline_after_separator: false  # 不换行，内容跟在后面
     label_bold: false
     label_font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
 
@@ -162,12 +173,14 @@ fields:
     color: "#000000"
     bold: false
     multiline: true
-    line_spacing: 10
+    line_spacing: 2
     anchor: "lm"
-    max_width: 300
-    # 标签样式：安全/智能/舒适/健康加粗
+    max_width: 500
+    # 标签样式：安全/智能/舒适/健康加粗，冒号替换为空格
     label_style: true
     label_separator: "："
+    label_separator_display: " "  # 显示时把冒号替换为空格
+    label_newline_after_separator: false  # 不换行，内容跟在后面
     label_bold: false
     label_font_name: "AlibabaPuHuiTi-2-85-Bold.otf"
 
@@ -236,10 +249,12 @@ fields:
     line_spacing: 10
     anchor: "lm"
     max_width: 300
-    # 标签样式：安全/智能/舒适/健康加粗
+    # 标签样式：安全/智能/舒适/健康加粗，冒号替换为空格
     # 分隔符支持全角半角混合，如 "：" 和 ":"，以及前后空格
     label_style: true
     label_separator: "："
+    label_separator_display: " "  # 显示时把冒号替换为空格
+    label_newline_after_separator: false  # 不换行，内容跟在后面
     label_bold: false
     label_font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
 
