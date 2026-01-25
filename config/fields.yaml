@@ -12,9 +12,9 @@ fields:
   # ========== 左侧样本信息 ==========
   序号:
     excel_column: "序号"          # 对应Excel列名
-    x: 312                         # X坐标
-    y: 822                        # Y坐标
-    font_size: 100                 # 字号
+    x: 76                         # X坐标
+    y: 207                        # Y坐标
+    font_size: 25                 # 字号
     font_name: "AlibabaPuHuiTi-2-65-Medium.otf"            # 字体名称
     color: "#000000"              # 颜色
     bold: false                   # 是否加粗
@@ -25,9 +25,9 @@ fields:
 
   性别:
     excel_column: "性别"
-    x: 312
-    y: 1234
-    font_size: 100
+    x: 78
+    y: 304
+    font_size: 25
     font_name: "Arial"
     color: "#000000"
     bold: false
@@ -38,9 +38,9 @@ fields:
 
   年龄:
     excel_column: "年龄"
-    x: 307
-    y: 1628
-    font_size: 86
+    x: 73
+    y: 402
+    font_size: 25
     font_name: "Arial"
     color: "#000000"
     bold: false
@@ -51,9 +51,9 @@ fields:
 
   家庭结构:
     excel_column: "家庭结构"
-    x: 74
-    y: 500
-    font_size: 35
+    x: 72
+    y: 496
+    font_size: 25
     font_name: "Arial"
     color: "#000000"
     bold: false
@@ -64,9 +64,9 @@ fields:
 
   收入范围:
     excel_column: "收入范围"
-    x: 121
-    y: 778
-    font_size: 35
+    x: 76
+    y: 594
+    font_size: 25
     font_name: "Arial"
     color: "#000000"
     bold: false
@@ -77,9 +77,9 @@ fields:
 
   居住小区:
     excel_column: "居住小区"
-    x: 77
-    y: 692
-    font_size: 35
+    x: 73
+    y: 691
+    font_size: 25
     font_name: "Arial"
     color: "#000000"
     bold: false
@@ -88,11 +88,11 @@ fields:
     anchor: "lm"
     max_width: 200                # 超过200像素自动换行
 
-  近期需求:
-    excel_column: "近期需求"
-    x: 77
-    y: 780
-    font_size: 35
+  联系电话:
+    excel_column: "联系电话"
+    x: 73
+    y: 786
+    font_size: 25
     font_name: "Arial"
     color: "#000000"
     bold: false
@@ -102,11 +102,11 @@ fields:
     max_width: 200
 
   # ========== 右侧主观需求 ==========
-  用户画像:
-    excel_column: "用户画像"
-    x: 520
-    y: 130
-    font_size: 35
+  决策阶段:
+    excel_column: "决策阶段"
+    x: 540
+    y: 166
+    font_size: 15
     font_name: "Arial"
     color: "#5B7BD5"              # 蓝色
     bold: true
@@ -117,9 +117,9 @@ fields:
 
   决策环节:
     excel_column: "决策环节"
-    x: 520
-    y: 180
-    font_size: 30
+    x: 540
+    y: 188
+    font_size: 15
     font_name: "Arial"
     color: "#000000"
     bold: false
@@ -130,9 +130,9 @@ fields:
 
   阻碍点:
     excel_column: "阻碍点"
-    x: 520
-    y: 230
-    font_size: 30
+    x: 540
+    y: 223
+    font_size: 15
     font_name: "Arial"
     color: "#000000"
     bold: false
@@ -143,9 +143,9 @@ fields:
 
   核心需求:
     excel_column: "核心需求"
-    x: 520
-    y: 280
-    font_size: 30
+    x: 540
+    y: 270
+    font_size: 15
     font_name: "Arial"
     color: "#000000"
     bold: false
@@ -156,9 +156,9 @@ fields:
 
   触发成交因素:
     excel_column: "触发成交因素"
-    x: 520
-    y: 330
-    font_size: 30
+    x: 540
+    y: 359
+    font_size: 15
     font_name: "Arial"
     color: "#000000"
     bold: false
@@ -169,9 +169,9 @@ fields:
 
   预算范围:
     excel_column: "预算范围"
-    x: 520
-    y: 380
-    font_size: 30
+    x: 539
+    y: 388
+    font_size: 15
     font_name: "Arial"
     color: "#000000"
     bold: false
@@ -183,10 +183,10 @@ fields:
   # ========== 客观条件 ==========
   板块类型:
     excel_column: "板块类型"
-    x: 520
-    y: 480
-    font_size: 30
-    font_name: "Arial"
+    x: 540
+    y: 547
+    font_size: 23
+    font_name: "AlibabaPuHuiTi-2-75-SemiBold.ttf"
     color: "#000000"
     bold: false
     multiline: false
@@ -196,9 +196,9 @@ fields:
 
   房龄:
     excel_column: "房龄"
-    x: 520
-    y: 530
-    font_size: 30
+    x: 541
+    y: 596
+    font_size: 15
     font_name: "Arial"
     color: "#000000"
     bold: false
@@ -209,9 +209,9 @@ fields:
 
   房屋问题:
     excel_column: "房屋问题"
-    x: 520
-    y: 580
-    font_size: 30
+    x: 541
+    y: 638
+    font_size: 15
     font_name: "Arial"
     color: "#000000"
     bold: false
@@ -223,9 +223,9 @@ fields:
   # ========== 推广策略 ==========
   信息渠道:
     excel_column: "信息渠道"
-    x: 520
-    y: 700
-    font_size: 30
+    x: 540
+    y: 846
+    font_size: 15
     font_name: "Arial"
     color: "#000000"
     bold: false
@@ -236,9 +236,9 @@ fields:
 
   推广手段:
     excel_column: "推广手段"
-    x: 520
-    y: 750
-    font_size: 30
+    x: 541
+    y: 883
+    font_size: 15
     font_name: "Arial"
     color: "#000000"
     bold: false
@@ -249,9 +249,9 @@ fields:
 
   产品套餐:
     excel_column: "产品套餐"
-    x: 520
-    y: 800
-    font_size: 30
+    x: 540
+    y: 918
+    font_size: 15
     font_name: "Arial"
     color: "#000000"
     bold: false
