@@ -12,7 +12,7 @@ fields:
   # ========== 左侧样本信息 ==========
   序号:
     excel_column: "序号"          # 对应Excel列名
-    x: 76                         # X坐标
+    x: 73                        # X坐标
     y: 207                        # Y坐标
     font_size: 25                 # 字号
     font_name: "AlibabaPuHuiTi-2-55-Regular.ttf"            # 字体名称
@@ -25,7 +25,7 @@ fields:
 
   性别:
     excel_column: "性别"
-    x: 76
+    x: 73
     y: 304
     font_size: 25
     font_name: "AlibabaPuHuiTi-2-55-Regular.ttf"
@@ -38,7 +38,7 @@ fields:
 
   年龄:
     excel_column: "年龄"
-    x: 76
+    x: 73
     y: 402
     font_size: 25
     font_name: "AlibabaPuHuiTi-2-55-Regular.ttf"
@@ -51,7 +51,7 @@ fields:
 
   家庭结构:
     excel_column: "家庭结构"
-    x: 72
+    x: 73
     y: 496
     font_size: 25
     font_name: "AlibabaPuHuiTi-2-55-Regular.ttf"
@@ -64,7 +64,7 @@ fields:
 
   收入范围:
     excel_column: "收入范围"
-    x: 76
+    x: 73
     y: 594
     font_size: 25
     font_name: "AlibabaPuHuiTi-2-55-Regular.ttf"
@@ -146,7 +146,7 @@ fields:
   阻碍点:
     excel_column: "阻碍点"
     x: 540
-    y: 223
+    y: 215
     font_size: 15
     font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#000000"
@@ -167,7 +167,7 @@ fields:
   核心需求:
     excel_column: "核心需求"
     x: 540
-    y: 270
+    y: 262
     font_size: 15
     font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#000000"
@@ -199,7 +199,7 @@ fields:
 
   预算范围:
     excel_column: "预算范围"
-    x: 539
+    x: 540
     y: 388
     font_size: 15
     font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
@@ -226,7 +226,7 @@ fields:
 
   房龄:
     excel_column: "房龄"
-    x: 541
+    x: 540
     y: 596
     font_size: 15
     font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
@@ -239,7 +239,7 @@ fields:
 
   房屋问题:
     excel_column: "房屋问题"
-    x: 541
+    x: 540
     y: 628
     font_size: 15
     font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
@@ -263,7 +263,7 @@ fields:
     source_type: "strategy"       # 标记为策略字段，不从Excel获取
     strategy_field: "信息渠道"     # 对应strategies.json中的字段名
     x: 540
-    y: 846
+    y: 847
     font_size: 16
     font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
     color: "#000000"
@@ -276,8 +276,8 @@ fields:
   推广手段:
     source_type: "strategy"       # 标记为策略字段，不从Excel获取
     strategy_field: "推广手段"     # 对应strategies.json中的字段名
-    x: 541
-    y: 883
+    x: 540
+    y: 881
     font_size: 16
     font_name: "AlibabaPuHuiTi-2-65-Medium.otf"
     color: "#000000"
