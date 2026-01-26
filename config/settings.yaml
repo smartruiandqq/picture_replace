@@ -18,7 +18,7 @@ font:
 
 output:
   # 输出文件名模式，支持 {字段名} 占位符
-  filename_pattern: "img_{序号}.png"
+  filename_pattern: "图片_{序号}.png"
   # 用于生成文件名的字段（对应Excel列名）
   id_field: "id"
 

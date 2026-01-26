@@ -9,3 +9,7 @@ openpyxl>=3.1.5   # 用于读取xlsx格式
 
 # YAML配置解析
 PyYAML>=6.0
+
+# GUI增强功能
+tkinter-tooltip>=2.2.0  # 工具提示
+ttkthemes>=3.2.2        # 现代主题
