@@ -12,9 +12,9 @@ from dataclasses import dataclass, field
 @dataclass
 class FieldConfig:
     """单个字段的配置"""
-    excel_column: str
-    x: int
-    y: int
+    excel_column: str = ""  # Excel列名，如果source_type为strategy则可为空
+    x: int = 0
+    y: int = 0
     font_size: int = 30
     font_name: str = ""  # 字体文件名，为空则使用默认字体
     color: str = "#000000"
@@ -30,6 +30,9 @@ class FieldConfig:
     label_newline_after_separator: bool = False  # 是否在分隔符后换行
     label_bold: bool = True  # 标签是否加粗
     label_font_name: str = ""  # 标签使用的字体（为空则使用bold字体）
+    # 策略字段支持
+    source_type: str = "excel"  # 数据源类型：excel 或 strategy
+    strategy_field: str = ""  # 当source_type为strategy时，对应strategies.json中的字段名
 
 
 @dataclass
@@ -65,6 +68,8 @@ class ConfigLoader:
         self._settings: Optional[Settings] = None
         self._fields: Dict[str, FieldConfig] = {}
         self._colors: Dict[str, str] = {}
+        self._strategies: Dict[str, Dict[str, str]] = {}
+        self._strategy_mapping: Dict[str, Any] = {}
 
     def load_settings(self) -> Settings:
         """加载全局设置"""
@@ -127,7 +132,7 @@ class ConfigLoader:
                 color = self._colors[color]
 
             self._fields[field_name] = FieldConfig(
-                excel_column=field_info.get('excel_column', field_name),
+                excel_column=field_info.get('excel_column', field_name if field_info.get('source_type', 'excel') == 'excel' else ''),
                 x=field_info.get('x', 0),
                 y=field_info.get('y', 0),
                 font_size=field_info.get('font_size', 30),
@@ -143,10 +148,80 @@ class ConfigLoader:
                 label_separator_display=field_info.get('label_separator_display', ''),
                 label_newline_after_separator=field_info.get('label_newline_after_separator', False),
                 label_bold=field_info.get('label_bold', True),
-                label_font_name=field_info.get('label_font_name', '')
+                label_font_name=field_info.get('label_font_name', ''),
+                source_type=field_info.get('source_type', 'excel'),
+                strategy_field=field_info.get('strategy_field', '')
             )
 
         return self._fields
+
+    def load_strategies(self) -> Dict[str, Dict[str, str]]:
+        """加载策略配置"""
+        strategies_path = os.path.join(self.config_dir, 'strategies.json')
+        
+        if not os.path.exists(strategies_path):
+            raise FileNotFoundError(f"策略配置文件不存在: {strategies_path}")
+        
+        import json
+        with open(strategies_path, 'r', encoding='utf-8') as f:
+            self._strategies = json.load(f)
+        
+        return self._strategies
+
+    def load_strategy_mapping(self) -> Dict[str, Any]:
+        """加载策略映射配置"""
+        mapping_path = os.path.join(self.config_dir, 'strategy_mapping.yaml')
+        
+        if not os.path.exists(mapping_path):
+            raise FileNotFoundError(f"策略映射配置文件不存在: {mapping_path}")
+        
+        with open(mapping_path, 'r', encoding='utf-8') as f:
+            self._strategy_mapping = yaml.safe_load(f)
+        
+        return self._strategy_mapping
+
+    def get_strategy_key(self, district_type: str, audience_type: str) -> str:
+        """
+        根据板块类型和人群类型获取策略键
+        
+        Args:
+            district_type: 板块类型，如"核心老旧板块"
+            audience_type: 人群类型，如"预算有限安全型"
+        
+        Returns:
+            策略键，如"A1"
+        """
+        if not self._strategy_mapping:
+            self.load_strategy_mapping()
+        
+        district_mapping = self._strategy_mapping.get('district_mapping', {})
+        audience_mapping = self._strategy_mapping.get('audience_mapping', {})
+        
+        district_code = district_mapping.get(district_type, '')
+        audience_code = audience_mapping.get(audience_type, '')
+        
+        if not district_code or not audience_code:
+            raise ValueError(f"无法找到策略映射: 板块类型='{district_type}', 人群类型='{audience_type}'")
+        
+        return district_code + audience_code
+
+    def get_strategy_values(self, strategy_key: str) -> Dict[str, str]:
+        """
+        根据策略键获取策略值
+        
+        Args:
+            strategy_key: 策略键，如"A1"
+        
+        Returns:
+            策略值字典
+        """
+        if not self._strategies:
+            self.load_strategies()
+        
+        if strategy_key not in self._strategies:
+            raise ValueError(f"策略键不存在: {strategy_key}")
+        
+        return self._strategies[strategy_key]
 
     def load_all(self) -> tuple[Settings, Dict[str, FieldConfig]]:
         """加载所有配置"""
@@ -174,6 +249,20 @@ class ConfigLoader:
         if not self._colors:
             self.load_fields()  # 颜色在fields.yaml中定义
         return self._colors
+
+    @property
+    def strategies(self) -> Dict[str, Dict[str, str]]:
+        """获取策略配置"""
+        if not self._strategies:
+            self.load_strategies()
+        return self._strategies
+
+    @property
+    def strategy_mapping(self) -> Dict[str, Any]:
+        """获取策略映射配置"""
+        if not self._strategy_mapping:
+            self.load_strategy_mapping()
+        return self._strategy_mapping
 
 
 def get_config(base_dir: str = None) -> ConfigLoader:

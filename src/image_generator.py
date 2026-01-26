@@ -330,6 +330,7 @@ class ImageGenerator:
     """图片生成器"""
 
     def __init__(self, settings: Settings, fields: Dict[str, FieldConfig],
+                 config_loader: 'ConfigLoader' = None,
                  template_image: str = None, output_dir: str = None):
         """
         初始化图片生成器
@@ -337,11 +338,13 @@ class ImageGenerator:
         Args:
             settings: 全局设置
             fields: 字段配置字典
+            config_loader: 配置加载器（用于获取策略数据）
             template_image: 模板图片路径（可选，覆盖settings中的配置）
             output_dir: 输出目录（可选，覆盖settings中的配置）
         """
         self.settings = settings
         self.fields = fields
+        self.config_loader = config_loader
 
         # 使用传入的模板图片或settings中的配置
         self.template_image = template_image if template_image else settings.template_image
@@ -358,6 +361,59 @@ class ImageGenerator:
         self.font_manager = FontManager(settings.default_font, settings.font_dir)
         self.renderer = TextRenderer(self.font_manager, settings)
 
+    def get_audience_type_from_template(self) -> str:
+        """
+        从模板图片文件名推断人群类型
+        
+        Returns:
+            人群类型，如"预算有限安全型"
+        """
+        template_name = os.path.basename(self.template_image)
+        
+        # 根据文件名匹配人群类型
+        if "预算有限安全型" in template_name:
+            return "预算有限安全型"
+        elif "中端实用舒适型" in template_name:
+            return "中端实用舒适型"
+        elif "高端感知智能型" in template_name:
+            return "高端感知智能型"
+        elif "高端品质康养型" in template_name:
+            return "高端品质康养型"
+        else:
+            raise ValueError(f"无法从模板文件名推断人群类型: {template_name}")
+
+    def get_strategy_data(self, data: Dict[str, Any]) -> Dict[str, str]:
+        """
+        根据数据获取策略字段值
+        
+        Args:
+            data: Excel数据行
+            
+        Returns:
+            策略字段值字典
+        """
+        if not self.config_loader:
+            return {}
+        
+        # 从数据中获取板块类型
+        district_type = data.get('板块类型', '')
+        if not district_type:
+            return {}
+        
+        # 从模板文件名获取人群类型
+        try:
+            audience_type = self.get_audience_type_from_template()
+        except ValueError:
+            return {}
+        
+        # 获取策略键
+        try:
+            strategy_key = self.config_loader.get_strategy_key(district_type, audience_type)
+            return self.config_loader.get_strategy_values(strategy_key)
+        except ValueError as e:
+            print(f"获取策略数据失败: {e}")
+            return {}
+
     def generate(self, data: Dict[str, Any]) -> str:
         """
         根据数据生成一张图片
@@ -372,10 +428,20 @@ class ImageGenerator:
         image = Image.open(self.template_image)
         draw = ImageDraw.Draw(image)
 
+        # 获取策略数据
+        strategy_data = self.get_strategy_data(data)
+
         # 遍历所有字段配置并渲染
         for field_name, field_config in self.fields.items():
-            # 从数据中获取对应列的值
-            text_content = data.get(field_config.excel_column, '')
+            text_content = ""
+            
+            if field_config.source_type == "strategy":
+                # 从策略数据获取值
+                text_content = strategy_data.get(field_config.strategy_field, '')
+            else:
+                # 从Excel数据获取值
+                text_content = data.get(field_config.excel_column, '')
+            
             if text_content:
                 self.renderer.render(draw, str(text_content), field_config)
 

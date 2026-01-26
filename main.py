@@ -177,7 +177,7 @@ def run(preview: bool = False, validate_only: bool = False):
 
         # 生成图片
         try:
-            generator = ImageGenerator(settings, fields, template_path, sheet_output_dir)
+            generator = ImageGenerator(settings, fields, config, template_path, sheet_output_dir)
             output_paths = generator.generate_batch(data_list, print_progress)
             total_success += len(output_paths)
             total_fail += len(data_list) - len(output_paths)
