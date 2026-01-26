@@ -299,4 +299,4 @@ fields:
     multiline: true               # 改为支持多行，因为内容可能较长
     line_spacing: 5
     anchor: "lm"
-    max_width: 400                # 设置最大宽度以支持换行
+    max_width: 550                # 设置最大宽度以支持换行
