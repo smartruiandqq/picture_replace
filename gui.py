@@ -251,17 +251,37 @@ class ImageGeneratorGUI:
             config = ConfigLoader(BASE_DIR)
             settings, _ = config.load_all()
             
-            # 设置默认路径
-            if os.path.exists(settings.excel_file):
-                self.excel_path.set(settings.excel_file)
+            # 设置默认路径 - 支持绝对路径和相对路径
+            if hasattr(settings, 'excel_file') and settings.excel_file:
+                if os.path.isabs(settings.excel_file):
+                    # 绝对路径直接使用
+                    excel_path = settings.excel_file
+                else:
+                    # 相对路径拼接项目根目录
+                    excel_path = os.path.join(BASE_DIR, settings.excel_file)
+                
+                if os.path.exists(excel_path):
+                    self.excel_path.set(excel_path)
             
-            self.output_dir.set(settings.output_dir)
-            self.start_row.set(settings.start_row)
+            # 输出目录处理
+            if hasattr(settings, 'output_dir') and settings.output_dir:
+                if os.path.isabs(settings.output_dir):
+                    # 绝对路径直接使用
+                    self.output_dir.set(settings.output_dir)
+                else:
+                    # 相对路径拼接项目根目录
+                    self.output_dir.set(os.path.join(BASE_DIR, settings.output_dir))
             
-            # 设置模板目录为Excel文件所在目录
-            if self.excel_path.get():
-                template_dir = os.path.dirname(self.excel_path.get())
-                self.template_dir.set(template_dir)
+            # 模板目录处理 - 从配置文件读取，不再从Excel路径推导
+            if hasattr(settings, 'template_dir') and settings.template_dir:
+                if os.path.isabs(settings.template_dir):
+                    # 绝对路径直接使用
+                    self.template_dir.set(settings.template_dir)
+                else:
+                    # 相对路径拼接项目根目录
+                    self.template_dir.set(os.path.join(BASE_DIR, settings.template_dir))
+            
+            self.start_row.set(getattr(settings, 'start_row', 0))
             
             self.log_message("已加载默认配置", "success")
             
@@ -276,9 +296,6 @@ class ImageGeneratorGUI:
         )
         if filename:
             self.excel_path.set(filename)
-            # 自动设置模板目录为Excel文件所在目录
-            template_dir = os.path.dirname(filename)
-            self.template_dir.set(template_dir)
             self.log_message(f"已选择Excel文件: {filename}", "success")
             # 自动刷新工作簿列表
             self.refresh_sheets()

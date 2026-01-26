@@ -3,6 +3,8 @@
 paths:
   # 模板图片路径
   template_image: "input/高端品质康养型.png"
+  # 模板目录路径
+  template_dir: "input"
   # Excel数据文件路径
   excel_file: "input/淘宝店家协商版最新.xlsx"
   # 输出目录

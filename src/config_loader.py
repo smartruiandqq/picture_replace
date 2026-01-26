@@ -39,6 +39,7 @@ class FieldConfig:
 class Settings:
     """全局设置"""
     template_image: str
+    template_dir: str
     excel_file: str
     output_dir: str
     font_dir: str
@@ -96,6 +97,7 @@ class ConfigLoader:
 
         self._settings = Settings(
             template_image=to_abs_path(paths.get('template_image', 'input/template.png')),
+            template_dir=to_abs_path(paths.get('template_dir', 'input')),
             excel_file=to_abs_path(paths.get('excel_file', 'input/data.xlsx')),
             output_dir=to_abs_path(paths.get('output_dir', 'output')),
             font_dir=to_abs_path(paths.get('font_dir', 'fonts')),
