@@ -482,7 +482,7 @@ class ImageGeneratorGUI:
                 try:
                     generator = ImageGenerator(settings, fields, config, template_path, sheet_output_dir)
                     progress_callback = ProgressCallback(self.progress_queue)
-                    output_paths = generator.generate_batch(data_list, progress_callback)
+                    output_paths = generator.generate_batch(data_list, progress_callback, sheet_name)
                     
                     success_count = len(output_paths)
                     fail_count = len(data_list) - success_count

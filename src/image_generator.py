@@ -414,12 +414,13 @@ class ImageGenerator:
             print(f"获取策略数据失败: {e}")
             return {}
 
-    def generate(self, data: Dict[str, Any]) -> str:
+    def generate(self, data: Dict[str, Any], sheet_name: str = "") -> str:
         """
         根据数据生成一张图片
 
         Args:
             data: 包含各字段值的字典
+            sheet_name: 工作表名称（用于动态颜色）
 
         Returns:
             生成的图片路径
@@ -443,7 +444,16 @@ class ImageGenerator:
                 text_content = data.get(field_config.excel_column, '')
             
             if text_content:
-                self.renderer.render(draw, str(text_content), field_config)
+                # 创建字段配置副本以处理动态颜色
+                render_config = field_config
+                if self.config_loader and field_config.color == "dynamic":
+                    # 解析动态颜色
+                    dynamic_color = self.config_loader.get_dynamic_color(field_config, sheet_name)
+                    # 创建新的配置对象，只修改颜色
+                    from dataclasses import replace
+                    render_config = replace(field_config, color=dynamic_color)
+                
+                self.renderer.render(draw, str(text_content), render_config)
 
         # 生成输出文件名
         id_value = data.get(self.settings.id_field, 'unknown')
@@ -458,7 +468,8 @@ class ImageGenerator:
     def generate_batch(
         self,
         data_list: List[Dict[str, Any]],
-        progress_callback: callable = None
+        progress_callback: callable = None,
+        sheet_name: str = ""
     ) -> List[str]:
         """
         批量生成图片
@@ -466,6 +477,7 @@ class ImageGenerator:
         Args:
             data_list: 数据字典列表
             progress_callback: 进度回调函数 callback(current, total, path)
+            sheet_name: 工作表名称（用于动态颜色）
 
         Returns:
             生成的图片路径列表
@@ -475,7 +487,7 @@ class ImageGenerator:
 
         for i, data in enumerate(data_list, 1):
             try:
-                path = self.generate(data)
+                path = self.generate(data, sheet_name)
                 output_paths.append(path)
 
                 if progress_callback:

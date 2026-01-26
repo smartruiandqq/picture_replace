@@ -7,6 +7,13 @@ colors:
   dark_gray: "#333333"
   blue: "#5B7BD5"
 
+# 板块类型颜色映射（根据sheet_name或类型名称）
+type_colors:
+  "预算有限安全型": "#5550E3"
+  "高端品质康养型": "#5A971E"
+  "高端感知智能型": "#00CBDE"
+  "中端实用舒适型": "#D63232"
+
 # 字段配置列表
 fields:
   # ========== 左侧样本信息 ==========
@@ -173,7 +180,7 @@ fields:
     color: "#000000"
     bold: false
     multiline: true
-    line_spacing: 2
+    line_spacing: 4
     anchor: "lm"
     max_width: 500
     # 标签样式：安全/智能/舒适/健康加粗，冒号替换为空格
@@ -200,7 +207,7 @@ fields:
   预算范围:
     excel_column: "预算范围"
     x: 540
-    y: 388
+    y: 391
     font_size: 15
     font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#000000"
@@ -217,7 +224,8 @@ fields:
     y: 547
     font_size: 23
     font_name: "AlibabaPuHuiTi-2-75-SemiBold.otf"
-    color: "#5A971E"
+    color: "dynamic"              # 动态颜色，根据类型决定
+    color_source: "type_colors"   # 颜色来源：type_colors映射
     bold: false
     multiline: false
     line_spacing: 10
@@ -227,8 +235,8 @@ fields:
   房龄:
     excel_column: "房龄"
     x: 540
-    y: 596
-    font_size: 15
+    y: 600
+    font_size: 14
     font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#000000"
     bold: false
@@ -241,7 +249,7 @@ fields:
     excel_column: "房屋问题"
     x: 540
     y: 628
-    font_size: 15
+    font_size: 14
     font_name: "AlibabaPuHuiTi-2-55-Regular.otf"
     color: "#000000"
     bold: false

@@ -33,6 +33,8 @@ class FieldConfig:
     # 策略字段支持
     source_type: str = "excel"  # 数据源类型：excel 或 strategy
     strategy_field: str = ""  # 当source_type为strategy时，对应strategies.json中的字段名
+    # 动态颜色支持
+    color_source: str = ""  # 颜色来源：type_colors 等
 
 
 @dataclass
@@ -69,6 +71,7 @@ class ConfigLoader:
         self._settings: Optional[Settings] = None
         self._fields: Dict[str, FieldConfig] = {}
         self._colors: Dict[str, str] = {}
+        self._type_colors: Dict[str, str] = {}
         self._strategies: Dict[str, Dict[str, str]] = {}
         self._strategy_mapping: Dict[str, Any] = {}
 
@@ -123,6 +126,9 @@ class ConfigLoader:
 
         # 加载预定义颜色
         self._colors = data.get('colors', {})
+        
+        # 加载类型颜色映射
+        self._type_colors = data.get('type_colors', {})
 
         # 加载字段配置
         fields_data = data.get('fields', {})
@@ -132,6 +138,9 @@ class ConfigLoader:
             color = field_info.get('color', '#000000')
             if color in self._colors:
                 color = self._colors[color]
+            
+            # 处理动态颜色
+            color_source = field_info.get('color_source', '')
 
             self._fields[field_name] = FieldConfig(
                 excel_column=field_info.get('excel_column', field_name if field_info.get('source_type', 'excel') == 'excel' else ''),
@@ -152,7 +161,8 @@ class ConfigLoader:
                 label_bold=field_info.get('label_bold', True),
                 label_font_name=field_info.get('label_font_name', ''),
                 source_type=field_info.get('source_type', 'excel'),
-                strategy_field=field_info.get('strategy_field', '')
+                strategy_field=field_info.get('strategy_field', ''),
+                color_source=color_source
             )
 
         return self._fields
@@ -258,6 +268,35 @@ class ConfigLoader:
         if not self._strategies:
             self.load_strategies()
         return self._strategies
+
+    @property
+    def type_colors(self) -> Dict[str, str]:
+        """获取类型颜色映射"""
+        if not self._type_colors:
+            self.load_fields()  # 类型颜色在fields.yaml中定义
+        return self._type_colors
+
+    def get_dynamic_color(self, field_config: FieldConfig, sheet_name: str = "") -> str:
+        """
+        获取动态颜色
+        
+        Args:
+            field_config: 字段配置
+            sheet_name: 工作表名称（用于确定类型）
+        
+        Returns:
+            解析后的颜色值
+        """
+        if field_config.color != "dynamic" or not field_config.color_source:
+            return field_config.color
+        
+        if field_config.color_source == "type_colors":
+            # 根据sheet_name从type_colors映射获取颜色
+            type_colors = self.type_colors
+            return type_colors.get(sheet_name, field_config.color)
+        
+        return field_config.color
+
 
     @property
     def strategy_mapping(self) -> Dict[str, Any]:
