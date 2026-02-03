@@ -47,9 +47,9 @@ jobs:
         Copy-Item "input" "release/图片文字替换系统/input" -Recurse
         
         # 3. 创建空的 output 目录
-        mkdir "release/图片文字替换系统/output"
+        if (!(Test-Path "release/图片文字替换系统/output")) { mkdir "release/图片文字替换系统/output" }
 
-        # 4. 清理可能存在的缓存文件（可选）
+        # 4. 清理可能存在的缓存文件
         Get-ChildItem -Path "release/图片文字替换系统" -Include "__pycache__" -Recurse | Remove-Item -Recurse -Force
 
         # 创建使用说明
@@ -83,7 +83,7 @@ jobs:
         Compress-Archive -Path "release/图片文字替换系统" -DestinationPath "图片文字替换系统-Windows.zip"
 
     - name: Upload artifact
-      uses: upload-artifact@v4
+      uses: actions/upload-artifact@v4
       with:
         name: windows-executable
         path: 图片文字替换系统-Windows.zip
