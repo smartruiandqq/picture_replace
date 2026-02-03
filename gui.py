@@ -18,7 +18,13 @@ from datetime import datetime
 from typing import List, Dict, Any, Optional
 
 # 添加项目根目录到路径
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# PyInstaller 打包后获取正确的根目录
+if getattr(sys, 'frozen', False):
+    # 打包后的exe运行环境
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    # 开发环境
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BASE_DIR)
 
 from src.config_loader import ConfigLoader

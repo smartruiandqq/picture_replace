@@ -24,7 +24,7 @@ jobs:
 
     - name: Build executable with PyInstaller
       run: |
-        pyinstaller --onefile --windowed --name="图片文字替换系统" --icon=NONE `
+        pyinstaller --onedir --windowed --name="图片文字替换系统" --icon=NONE `
           --add-data "config;config" `
           --add-data "fonts;fonts" `
           --add-data "input;input" `
@@ -39,10 +39,7 @@ jobs:
     - name: Create release package
       run: |
         mkdir release
-        Copy-Item "dist/图片文字替换系统.exe" "release/"
-        Copy-Item "config" "release/config" -Recurse
-        Copy-Item "fonts" "release/fonts" -Recurse
-        Copy-Item "input" "release/input" -Recurse
+        Copy-Item "dist/图片文字替换系统" "release/图片文字替换系统" -Recurse
         mkdir "release/output"
 
         # 创建使用说明
@@ -50,16 +47,19 @@ jobs:
         图片文字替换系统 - 使用说明
         ================================
 
-        1. 双击 '图片文字替换系统.exe' 启动程序
-        2. 在界面中选择 Excel 文件
-        3. 选择输出目录
-        4. 点击 "开始生成" 按钮
+        1. 进入 '图片文字替换系统' 文件夹
+        2. 双击 '图片文字替换系统.exe' 启动程序
+        3. 在界面中选择 Excel 文件
+        4. 选择输出目录
+        5. 点击 "开始生成" 按钮
 
         目录说明:
-        - config/   配置文件目录
+        - config/   配置文件目录（程序会在此保存配置）
         - fonts/    字体文件目录
         - input/    模板图片目录(默认)
         - output/   输出图片目录(默认)
+
+        注意: 配置文件 gui_config.json 会自动保存在 config/ 目录下
 
         "@ | Out-File -FilePath "release/使用说明.txt" -Encoding UTF8
 
