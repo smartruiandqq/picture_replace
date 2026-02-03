@@ -14,8 +14,8 @@ import sys
 import argparse
 from datetime import datetime
 
-# 添加项目根目录到路径
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+from src.utils import get_base_dir
+BASE_DIR = get_base_dir()
 sys.path.insert(0, BASE_DIR)
 
 from src.config_loader import ConfigLoader

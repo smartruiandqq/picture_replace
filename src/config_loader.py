@@ -7,6 +7,7 @@ import os
 import yaml
 from typing import Dict, Any, Optional
 from dataclasses import dataclass, field
+from .utils import get_base_dir
 
 
 @dataclass
@@ -64,7 +65,7 @@ class ConfigLoader:
             base_dir: 项目根目录，默认为当前文件所在目录的上级
         """
         if base_dir is None:
-            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            base_dir = get_base_dir()
         self.base_dir = base_dir
         self.config_dir = os.path.join(base_dir, 'config')
 
@@ -104,8 +105,8 @@ class ConfigLoader:
             excel_file=to_abs_path(paths.get('excel_file', 'input/data.xlsx')),
             output_dir=to_abs_path(paths.get('output_dir', 'output')),
             font_dir=to_abs_path(paths.get('font_dir', 'fonts')),
-            default_font=font.get('default', ''),
-            bold_font=font.get('bold', ''),
+            default_font=to_abs_path(font.get('default', '')),
+            bold_font=to_abs_path(font.get('bold', '')),
             filename_pattern=output.get('filename_pattern', 'img_{id}.png'),
             id_field=output.get('id_field', 'id'),
             sheet_name=excel.get('sheet_name', ''),

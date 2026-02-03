@@ -24,10 +24,8 @@ jobs:
 
     - name: Build executable with PyInstaller
       run: |
+        # 移除 --add-data，不让资源进入 _internal
         pyinstaller --onedir --windowed --name="图片文字替换系统" --icon=NONE `
-          --add-data "config;config" `
-          --add-data "fonts;fonts" `
-          --add-data "input;input" `
           --hidden-import=PIL._tkinter_finder `
           --hidden-import=tkinter `
           --hidden-import=tkinter.ttk `
@@ -39,8 +37,20 @@ jobs:
     - name: Create release package
       run: |
         mkdir release
+        # 1. 复制程序主体（包含 .exe 和 _internal）
         Copy-Item "dist/图片文字替换系统" "release/图片文字替换系统" -Recurse
-        mkdir "release/output"
+        
+        # 2. 手动将资源文件夹复制到 .exe 同级目录
+        # 这样用户在根目录下就能直接看到并修改这些文件夹
+        Copy-Item "config" "release/图片文字替换系统/config" -Recurse
+        Copy-Item "fonts" "release/图片文字替换系统/fonts" -Recurse
+        Copy-Item "input" "release/图片文字替换系统/input" -Recurse
+        
+        # 3. 创建空的 output 目录
+        mkdir "release/图片文字替换系统/output"
+
+        # 4. 清理可能存在的缓存文件（可选）
+        Get-ChildItem -Path "release/图片文字替换系统" -Include "__pycache__" -Recurse | Remove-Item -Recurse -Force
 
         # 创建使用说明
         @"
@@ -53,22 +63,27 @@ jobs:
         4. 选择输出目录
         5. 点击 "开始生成" 按钮
 
-        目录说明:
-        - config/   配置文件目录（程序会在此保存配置）
-        - fonts/    字体文件目录
-        - input/    模板图片目录(默认)
-        - output/   输出图片目录(默认)
+        目录结构说明:
+        - 图片文字替换系统.exe  (主程序)
+        - config/              (配置文件目录，包含 settings.yaml)
+        - fonts/               (字体文件目录)
+        - input/               (模板图片目录)
+        - output/              (生成的图片将保存在这里)
+        - _internal/           (程序运行依赖库，请勿删除或移动)
 
-        注意: 配置文件 gui_config.json 会自动保存在 config/ 目录下
+        注意: 
+        1. 配置文件 gui_config.json 会在程序启动后自动在 config/ 目录下生成。
+        2. 如果需要更换字体或模板，直接在对应的文件夹中操作即可。
 
-        "@ | Out-File -FilePath "release/使用说明.txt" -Encoding UTF8
+        "@ | Out-File -FilePath "release/图片文字替换系统/使用说明.txt" -Encoding UTF8
 
     - name: Compress release files
       run: |
-        Compress-Archive -Path "release/*" -DestinationPath "图片文字替换系统-Windows.zip"
+        # 仅压缩包含 exe 的那个文件夹
+        Compress-Archive -Path "release/图片文字替换系统" -DestinationPath "图片文字替换系统-Windows.zip"
 
     - name: Upload artifact
-      uses: actions/upload-artifact@v4
+      uses: upload-artifact@v4
       with:
         name: windows-executable
         path: 图片文字替换系统-Windows.zip
