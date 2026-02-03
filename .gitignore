@@ -108,3 +108,6 @@ desktop.ini
 
 原来的文件/
 output/
+
+# User GUI configuration
+config/gui_config.json

@@ -13,6 +13,7 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox, scrolledtext
 import threading
 import queue
+import json
 from datetime import datetime
 from typing import List, Dict, Any, Optional
 
@@ -74,7 +75,10 @@ class ProgressCallback:
 
 class ImageGeneratorGUI:
     """图片生成器GUI主类"""
-    
+
+    # GUI配置文件路径
+    GUI_CONFIG_FILE = os.path.join(BASE_DIR, 'config', 'gui_config.json')
+
     def __init__(self):
         # 创建主窗口
         if THEMES_AVAILABLE:
@@ -248,9 +252,27 @@ class ImageGeneratorGUI:
     def load_default_config(self):
         """加载默认配置"""
         try:
+            # 先尝试加载用户保存的GUI配置
+            user_config = self.load_user_config()
+
+            # 如果用户配置存在，优先使用用户配置
+            if user_config:
+                if user_config.get('excel_path'):
+                    self.excel_path.set(user_config['excel_path'])
+                if user_config.get('output_dir'):
+                    self.output_dir.set(user_config['output_dir'])
+                if user_config.get('template_dir'):
+                    self.template_dir.set(user_config['template_dir'])
+                if user_config.get('start_row') is not None:
+                    self.start_row.set(user_config['start_row'])
+
+                self.log_message("已加载用户配置", "success")
+                return
+
+            # 如果没有用户配置，则使用settings.yaml的默认配置
             config = ConfigLoader(BASE_DIR)
             settings, _ = config.load_all()
-            
+
             # 设置默认路径 - 支持绝对路径和相对路径
             if hasattr(settings, 'excel_file') and settings.excel_file:
                 if os.path.isabs(settings.excel_file):
@@ -259,10 +281,10 @@ class ImageGeneratorGUI:
                 else:
                     # 相对路径拼接项目根目录
                     excel_path = os.path.join(BASE_DIR, settings.excel_file)
-                
+
                 if os.path.exists(excel_path):
                     self.excel_path.set(excel_path)
-            
+
             # 输出目录处理
             if hasattr(settings, 'output_dir') and settings.output_dir:
                 if os.path.isabs(settings.output_dir):
@@ -271,7 +293,7 @@ class ImageGeneratorGUI:
                 else:
                     # 相对路径拼接项目根目录
                     self.output_dir.set(os.path.join(BASE_DIR, settings.output_dir))
-            
+
             # 模板目录处理 - 从配置文件读取，不再从Excel路径推导
             if hasattr(settings, 'template_dir') and settings.template_dir:
                 if os.path.isabs(settings.template_dir):
@@ -280,11 +302,11 @@ class ImageGeneratorGUI:
                 else:
                     # 相对路径拼接项目根目录
                     self.template_dir.set(os.path.join(BASE_DIR, settings.template_dir))
-            
+
             self.start_row.set(getattr(settings, 'start_row', 0))
-            
+
             self.log_message("已加载默认配置", "success")
-            
+
         except Exception as e:
             self.log_message(f"加载默认配置失败: {e}", "error")
     
@@ -297,22 +319,28 @@ class ImageGeneratorGUI:
         if filename:
             self.excel_path.set(filename)
             self.log_message(f"已选择Excel文件: {filename}", "success")
+            # 保存用户配置
+            self.save_user_config()
             # 自动刷新工作簿列表
             self.refresh_sheets()
-    
+
     def browse_output_dir(self):
         """浏览输出目录"""
         dirname = filedialog.askdirectory(title="选择输出目录")
         if dirname:
             self.output_dir.set(dirname)
             self.log_message(f"已选择输出目录: {dirname}", "success")
-    
+            # 保存用户配置
+            self.save_user_config()
+
     def browse_template_dir(self):
         """浏览模板目录"""
         dirname = filedialog.askdirectory(title="选择模板目录")
         if dirname:
             self.template_dir.set(dirname)
             self.log_message(f"已选择模板目录: {dirname}", "success")
+            # 保存用户配置
+            self.save_user_config()
     
     def refresh_sheets(self):
         """刷新工作簿列表"""
@@ -662,6 +690,47 @@ class ImageGeneratorGUI:
     def clear_log(self):
         """清空日志"""
         self.log_text.delete(1.0, tk.END)
+
+    def load_user_config(self) -> Optional[Dict[str, Any]]:
+        """
+        加载用户保存的GUI配置
+
+        Returns:
+            用户配置字典，如果不存在则返回None
+        """
+        if not os.path.exists(self.GUI_CONFIG_FILE):
+            return None
+
+        try:
+            with open(self.GUI_CONFIG_FILE, 'r', encoding='utf-8') as f:
+                config = json.load(f)
+            return config
+        except Exception as e:
+            print(f"加载用户配置失败: {e}")
+            return None
+
+    def save_user_config(self):
+        """
+        保存用户的GUI配置
+        """
+        config = {
+            'excel_path': self.excel_path.get(),
+            'output_dir': self.output_dir.get(),
+            'template_dir': self.template_dir.get(),
+            'start_row': self.start_row.get()
+        }
+
+        try:
+            # 确保config目录存在
+            config_dir = os.path.dirname(self.GUI_CONFIG_FILE)
+            if not os.path.exists(config_dir):
+                os.makedirs(config_dir)
+
+            with open(self.GUI_CONFIG_FILE, 'w', encoding='utf-8') as f:
+                json.dump(config, f, ensure_ascii=False, indent=2)
+
+        except Exception as e:
+            print(f"保存用户配置失败: {e}")
     
     def run(self):
         """运行GUI"""
